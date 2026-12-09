@@ -16,9 +16,10 @@ CREATE TABLE IF NOT EXISTS accounts (
   id BIGSERIAL PRIMARY KEY,
   name TEXT NOT NULL,
   type TEXT NOT NULL,
-  opening_cents BIGINT NOT NULL CHECK (opening_cents >= 0),
+  opening_cents BIGINT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE accounts DROP CONSTRAINT IF EXISTS accounts_opening_cents_check;
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
 CREATE TABLE IF NOT EXISTS yield_rates (
   id BIGSERIAL PRIMARY KEY,

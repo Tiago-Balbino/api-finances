@@ -1328,7 +1328,7 @@ def create_account(value: dict, who=Depends(mutation), db=Depends(db_session)):
     result = one(db, """INSERT INTO accounts(name,type,opening_cents,note,yield_rate_id,
         yield_multiplier_basis_points,yield_start_date) VALUES(%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
         (text(value.get("name"), "Nome da conta"), text(value.get("type"), "Tipo", 60),
-         integer(value.get("openingCents"), "Saldo inicial", 0), note(value.get("note")),
+         integer(value.get("openingCents"), "Saldo inicial", -100_000_000_000), note(value.get("note")),
          rate_id, multiplier, yield_start(yield_clock()) if rate_id else None))
     return {"id": result["id"]}
 
@@ -1346,7 +1346,7 @@ def edit_account(account_id: int, value: dict, who=Depends(mutation), db=Depends
     db.execute("""UPDATE accounts SET name=%s,type=%s,opening_cents=%s,note=%s,yield_rate_id=%s,
         yield_multiplier_basis_points=%s,yield_start_date=%s WHERE id=%s""",
         (text(value.get("name"), "Nome da conta"), text(value.get("type"), "Tipo", 60),
-         integer(value.get("openingCents"), "Saldo inicial", 0), note(value.get("note")),
+         integer(value.get("openingCents"), "Saldo inicial", -100_000_000_000), note(value.get("note")),
          rate_id, multiplier, start, account_id))
     return {"ok": True}
 
